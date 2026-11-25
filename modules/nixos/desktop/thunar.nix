@@ -9,26 +9,34 @@
     ];
   };
 
+  # Obsługa systemów plików Windowsa (NTFS / exFAT) w udisks2 i Thunarze
+  boot.supportedFilesystems = [ "ntfs" ];
+
   environment.systemPackages = with pkgs; [
     unzip
     p7zip
     unrar
     file-roller
+    ntfs3g
+    exfatprogs
   ];
 
-  # 2. Usługi wymagane przez Thunara (Kosz, miniatury, montowanie)
+  # Usługi wymagane przez Thunara (Kosz, miniatury, montowanie)
   services.gvfs.enable = true;
   services.tumbler.enable = true;
   services.udisks2.enable = true;
 
-  # 3. Włączenie systemu uprawnień (Polkit)
+  # Włączenie systemu uprawnień (Polkit)
   security.polkit.enable = true;
 
-  # 4. Reguła pozwalająca Twojemu użytkownikowi montować dyski bez podawania hasła
+  # Pełne uprawnienia dla grupy wheel do montowania i wysuwania nośników bez hasła
   security.polkit.extraConfig = ''
     polkit.addRule(function(action, subject) {
         if ((action.id == "org.freedesktop.udisks2.filesystem-mount" ||
-             action.id == "org.freedesktop.udisks2.filesystem-mount-system") &&
+             action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
+             action.id == "org.freedesktop.udisks2.filesystem-mount-other-seat" ||
+             action.id == "org.freedesktop.udisks2.eject-media" ||
+             action.id == "org.freedesktop.udisks2.power-off-drive") &&
             subject.isInGroup("wheel")) {
             return polkit.Result.YES;
         }

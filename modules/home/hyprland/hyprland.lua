@@ -18,7 +18,7 @@ local browser     = "firefox"
 -- MONITORY --
 ---------------
 hl.monitor({ output = "eDP-1",    mode = "preferred", position = "auto", scale = 1.2 })
-hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = 1.2 })
+hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60", position = "auto", scale = 1.2 })
 
 ---------------
 -- AUTOSTART --
@@ -26,6 +26,7 @@ hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale =
 -- exec-once = ... -> zdarzenie hyprland.start (uruchamia się tylko przy starcie)
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar & lxqt-policykit-agent")
+    hl.exec_cmd("thunar --daemon")
     hl.exec_cmd("pypr")
 end)
 
