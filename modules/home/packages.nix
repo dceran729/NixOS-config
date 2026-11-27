@@ -53,6 +53,7 @@
 
     # --- Aplikacje GUI (Programy użytkowe) ---
     dbeaver-bin
+    arduino-ide
     obsidian
     vesktop
     bitwarden-desktop

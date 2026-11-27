@@ -10,6 +10,8 @@
     ../../modules/nixos/services/ollama.nix
   ];
 
+  users.users.damian2120.extraGroups = [ "dialout" ];
+
   sops.age.sshKeyPaths = [];
   networking.hostName = "DCNIX";
   boot.kernelModules = [ "pkcs8_key_parser" ]; # ????????
