@@ -21,13 +21,16 @@
     ];
   };
 
-  # 2. Tworzenie katalogów i nadawanie uprawnień dopiero po zamontowaniu dysku USB
+  # 2. Tworzenie katalogów i uprawnień po zamontowaniu dysku USB
   systemd.services.setup-media-usb = {
     description = "Tworzenie struktury katalogow na dysku USB";
-    wantedBy = [ "mnt-media\\x2dusb.mount" ];
-    after = [ "mnt-media\\x2dusb.mount" ];
-    bindsTo = [ "mnt-media\\x2dusb.mount" ];
+    wantedBy = [ "multi-user.target" ];
     before = [ "data-media.mount" ];
+    path = [ pkgs.coreutils ];
+    unitConfig = {
+      RequiresMountsFor = [ "/mnt/media-usb" ];
+      ConditionPathIsMountPoint = "/mnt/media-usb";
+    };
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
