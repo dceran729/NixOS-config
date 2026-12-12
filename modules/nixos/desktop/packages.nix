@@ -27,5 +27,8 @@
     playerctl # Globalna kontrola multimediów (klawisze funkcyjne)
     wireplumber # Serwer sesji audio (niezbędny do działania PipeWire)
     ffmpeg # Biblioteki dekodowania wideo (potrzebne systemowo)
+
+    man-pages
+    man-pages-posix
     ];
 }
