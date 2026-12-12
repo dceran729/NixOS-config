@@ -124,15 +124,14 @@ in
       };
     };
 
-    # Pasek informacji u góry
+    # Pasek informacji u góry (wspólna pula przestrzeni z SSD + USB przez MergerFS)
     widgets = [
       { datetime = {
           text_size = "xl";
           locale = "pl";
           format = { timeStyle = "short"; hourCycle = "h23"; };
         }; }
-      { resources = { cpu = true; memory = true; disk = "/"; label = "System"; }; }
-      # { resources = { disk = "/data"; label = "Dane"; }; }
+      { resources = { cpu = true; memory = true; disk = "/data/media"; label = "System"; }; }
       { search = { provider = "google"; target = "_blank"; }; }
     ];
 
