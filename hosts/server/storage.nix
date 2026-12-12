@@ -21,7 +21,25 @@
     ];
   };
 
-  # 2. Wirtualny katalog /data/media łączący SSD + USB w jedną przestrzeń
+  # 2. Tworzenie katalogów i nadawanie uprawnień dopiero po zamontowaniu dysku USB
+  systemd.services.setup-media-usb = {
+    description = "Tworzenie struktury katalogow na dysku USB";
+    wantedBy = [ "mnt-media\\x2dusb.mount" ];
+    after = [ "mnt-media\\x2dusb.mount" ];
+    bindsTo = [ "mnt-media\\x2dusb.mount" ];
+    before = [ "data-media.mount" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      mkdir -p /mnt/media-usb/{filmy,seriale}
+      chown root:media /mnt/media-usb /mnt/media-usb/filmy /mnt/media-usb/seriale
+      chmod 2775 /mnt/media-usb /mnt/media-usb/filmy /mnt/media-usb/seriale
+    '';
+  };
+
+  # 3. Wirtualny katalog /data/media łączący SSD + USB w jedną przestrzeń
   fileSystems."/data/media" = {
     device = "/data/media-ssd:/mnt/media-usb";
     fsType = "fuse.mergerfs";
@@ -56,11 +74,6 @@
     "d /data/media-ssd/seriale       2775 root       media -"
     "d /data/media-ssd/ksiazki       2775 root       media -"
     "d /data/media-ssd/audiobooki    2775 root       media -"
-
-    # GAŁĄŹ 2: Dysk zewnętrzny USB 1 TB
-    "d /mnt/media-usb                2775 root       media -"
-    "d /mnt/media-usb/filmy          2775 root       media -"
-    "d /mnt/media-usb/seriale        2775 root       media -"
 
     # PUNKT MONTOWANIA MERGERFS (łączy obie gałęzie w dotychczasowej ścieżce)
     "d /data/media                   2775 root       media -"
