@@ -102,7 +102,7 @@ in
           # Po 5 minutach bezczynności: zablokuj i wygaś ekran.
           # sleep 1 daje hyprlockowi chwilę na narysowanie się przed wygaszeniem,
           # dzięki czemu po wybudzeniu od razu widzisz ekran blokady.
-          timeout = 300;
+          timeout = 3600;
           on-timeout = "loginctl lock-session && sleep 1 && ${dpmsOff}";
           on-resume = dpmsOn;
         }

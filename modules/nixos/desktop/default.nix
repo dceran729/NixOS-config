@@ -11,6 +11,6 @@
     ./stylix.nix
     ./grub
     ./sddm
-    # ./plymouth.nix   # nieaktywny (celowo niezaimportowany)
+    ./plymouth
   ];
 }

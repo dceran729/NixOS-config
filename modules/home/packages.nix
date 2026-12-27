@@ -52,6 +52,7 @@
     file
 
     # --- Aplikacje GUI (Programy użytkowe) ---
+    jellyfin-mpv-shim
     dbeaver-bin
     arduino-ide
     obsidian

@@ -2,7 +2,7 @@
   boot.plymouth.enable = true;
 
   stylix.targets.plymouth = {
-    logo = ./plymouth-logo.png;   # własne logo PNG
+    logo = ./nixos-logo-white.png;   # własne logo PNG
     logoAnimated = false;                 # true = obracające się logo
   };
 
